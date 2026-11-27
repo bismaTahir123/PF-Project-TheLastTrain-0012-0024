@@ -1,5 +1,6 @@
 #include "physics.h"
 #include "util.h"
+#include "state.h"
 
 //a ia array of inventory n is inventory count and x is character symbol
 bool hasItem(const char a[],int n,int x)
@@ -77,7 +78,7 @@ return true;
 }
 return false;
 }
-}
+
 
 bool canTraverse(int f,int r,char c,const char a[],int n,int trips,bool active){
 if(f<1||f>NUM_FLOORS||r<1||r>ROOMS_PER_FLOOR)
