@@ -4,6 +4,43 @@
 #include <cstring>
 using namespace std;
 
+const char *getObjectiveName(int index)
+{
+    if (index == OBJ_MASTER_KEY)
+        return "Master Key Found";
+    if (index == OBJ_CLUE_4)
+        return "Clue Digit 4 Found";
+    if (index == OBJ_CLUE_2)
+        return "Clue Digit 2 Found";
+    if (index == OBJ_CLUE_7)
+        return "Clue Digit 7 Found";
+    if (index == OBJ_CABINET_UNLOCKED)
+        return "Cabinet Unlocked";
+    if (index == OBJ_TRAIN_KEY)
+        return "Train Key Acquired";
+    if (index == OBJ_FUSE_COLLECTED)
+        return "Fuse Collected";
+    if (index == OBJ_FUSE_INSTALLED)
+        return "Fuse Installed";
+    if (index == OBJ_LIFT_PASS)
+        return "Lift Pass Collected";
+    if (index == OBJ_LIFT2_ACTIVE)
+        return "Lift 2 Active";
+    if (index == OBJ_PASSENGER_RESCUED)
+        return "Passenger Rescued";
+    if (index == OBJ_CAT_CARRIER)
+        return "Cat Carrier Collected";
+    if (index == OBJ_CAT_SECURED)
+        return "Cat Secured";
+    if (index == OBJ_TRAIN_PREPARED)
+        return "Train Prepared";
+    if (index == OBJ_MISSION_WON)
+        return "Mission Won";
+    if (index == OBJ_MISSION_FAILED)
+        return "Mission Failed";
+    return "Unknown Objective";
+}
+
 void writeGameSummaryReport(const char *filename, int score, int remainingEnergy, int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
 {
     ofstream file(filename);
@@ -32,7 +69,7 @@ void writeGameSummaryReport(const char *filename, int score, int remainingEnergy
     file << "Objectives:" << endl;
     for (int i = 0; i < NUM_OBJECTIVES; i++)
     {
-        file << "Objective " << i + 1 << ": ";
+        file << getObjectiveName(i) << ": ";
         if (objectives[i])
             file << "completed" << endl;
         else

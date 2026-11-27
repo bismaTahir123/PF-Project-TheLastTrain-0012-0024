@@ -4,84 +4,72 @@
 #include <iostream>
 using namespace std;
 
-static const char* names[NUM_FLOORS][ROOMS_PER_FLOOR]={{"entrance","reception","waiting","utility"}
-,{"lounge","archive","lab","meetingroom"},{"stairwell anex","security vestibule","animal room","control room"}
-,{"first aid station","medical room","maintainance corridor","office"}
-,{"security room","train boarding platform","storage room","observation deck"}};
+static const char *names[NUM_FLOORS][ROOMS_PER_FLOOR] = {{"entrance", "reception", "waiting", "utility"}, {"lounge", "archive", "lab", "meeting room"}, {"stairwell annex", "security vestibule", "animal room", "control room"}, {"first aid station", "medical room", "maintenance corridor", "office"}, {"security room", "train boarding platform", "storage room", "observation deck"}};
 
-void renderDashboard(int floor, int room, int energy, int time, int score, const char inventory[], int inventoryCount, int trips){
-    cout<<"THE LAST TRAIN"<<endl;
-    cout<<"location:F"<<floor<<" R "<<room<<names[floor-1][room-1]<<endl;
-    cout<<"energy:"<<energy<<"/"<<MAX_ENERGY<<endl;
-    cout<<"time:"<<time<<"/"<<MAX_TIME<<endl;
-    cout<<"score:"<<score<<endl;
-    cout<<"inventory:";
-    if (inventoryCount==0)
-    cout<<"empty inventory"<<endl;
-else
+void renderDashboard(int floor, int room, int energy, int time, int score, const char inventory[], int inventoryCount, int trips)
 {
-    for (int i=0;i<inventoryCount;i++)
-    cout<<" "<<inventory[i];
-cout<<endl;
-}
-cout<<"emergency trips left:"<<trips<<endl;
+    clearScreen();
+    cout << "THE LAST TRAIN" << endl;
+    cout << "location:F" << floor << " R " << room << " " << names[floor - 1][room - 1] << endl;
+    cout << "energy:" << energy << "/" << MAX_ENERGY << endl;
+    cout << "time:" << time << "/" << MAX_TIME << endl;
+    cout << "score:" << score << endl;
+    cout << "inventory:";
+    if (inventoryCount == 0)
+        cout << "empty inventory" << endl;
+    else
+    {
+        for (int i = 0; i < inventoryCount; i++)
+            cout << " " << inventory[i];
+        cout << endl;
+    }
+    cout << "emergency trips left:" << trips << endl;
 }
 
 void renderRoomDetails(int floor, int room,
                        const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                        int entityCount)
-                       {
-                        cout<<"room:F"<<floor<<" R "<<room<<names[floor-1][room-1]<<endl;
-                        if (entityCount==0){
-                        cout<<"noting";
-                    return;}
-                    for (int i=0;i<entityCount;i++){
-                        char symbol=roomEntities[floor-1][room-1][i];
-                        cout<<symbol<<" "<<getEntityName(symbol);
-                    }
-                       }
+{
+    cout << "room:F" << floor << " R " << room << names[floor - 1][room - 1] << endl;
+    if (entityCount == 0)
+    {
+        cout << "nothing" << endl;
+        return;
+    }
+    for (int i = 0; i < entityCount; i++)
+    {
+        char symbol = roomEntities[floor - 1][room - 1][i];
+        cout << symbol << " " << getEntityName(symbol) << endl;
+    }
+}
 
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-    for (int floor=5;floor>=1;floor--){
-        cout<<"floor:"<<floor;
-        for (int room=1;room<=4;room++){
-            if (floor==playerFloor&&room==playerRoom)
-            cout<<"you";
-        else
-        cout<<" ";
-
-        }
-        cout<<endl;
-    }
-}
-
-const char* getObjectiveName(int index)
-{
-    if (index==0)
-        return "cat secured";
-    else if (index==1)
-        return "passenger rescued";
-    else if (index==2)
-        return "train board";
-    else
-        return "Unknown objective";
-}
-
-
-
-void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
-    for (int i=0;i<NUM_OBJECTIVES;i++){
-        if (i!=OBJ_MISSION_FAILED)
+    cout << "\n--- Facility Map ---\n";
+    for (int floor = 5; floor >= 1; floor--)
+    {
+        cout << "F" << floor << " | ";
+        for (int room = 1; room <= ROOMS_PER_FLOOR; room++)
         {
-            if (objectives[i])
-            cout<<"done";
-        else
-        cout<<"not done";
-    cout<<getObjectiveName(i);
-        }
+            if (floor == playerFloor && room == playerRoom)
+                cout << "[ YOU ]";
+            else
+                cout << "[F" << floor << "-R" << room << "]";
 
+            if (room < ROOMS_PER_FLOOR)
+                cout << "--";
+        }
+        cout << endl;
     }
+    cout << "--------------------\n\n";
 }
 
-
+void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
+{
+    cout << "\n--- Objectives ---\n";
+    cout << (objectives[OBJ_MASTER_KEY] ? "[X] " : "[ ] ") << "Master Key\n";
+    cout << (objectives[OBJ_PASSENGER_RESCUED] ? "[X] " : "[ ] ") << "Passenger Rescued\n";
+    cout << (objectives[OBJ_CAT_SECURED] ? "[X] " : "[ ] ") << "Cat Secured\n";
+    cout << (objectives[OBJ_TRAIN_PREPARED] ? "[X] " : "[ ] ") << "Train Prepared\n";
+    cout << "------------------\n";
+}
