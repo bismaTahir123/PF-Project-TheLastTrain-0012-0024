@@ -32,7 +32,7 @@ bool loadBuildingMap(const char *filename, char horizontalConn[NUM_FLOORS][ROOMS
     while (!done && myfile.getline(line1, 256))
     {
         bool map = false;
-        for (int i = 0; i < 256 && line1[i] != '0'; i++)
+        for (int i = 0; i < 256 && line1[i] != '\0'; i++)
         {
             if (line1[i] == '|')
             {
