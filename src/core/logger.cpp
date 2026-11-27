@@ -4,7 +4,7 @@
 #include <cstring>
 using namespace std;
 
-void writeGameSummaryReport(const char* filename, int score, int remainingEnergy, int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
+void writeGameSummaryReport(const char *filename, int score, int remainingEnergy, int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
 {
     ofstream file(filename);
     if (!file)
@@ -42,7 +42,7 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
     file.close();
 }
 
-bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
+bool saveGameStateToFile(const char *filename, int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
     ofstream file(filename);
     if (!file)
@@ -56,16 +56,16 @@ bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, 
     file << "EMERGENCY_TRIPS_LEFT: " << emergencyTripsLeft << endl;
 
     file << "INVENTORY: " << inventoryCount;
-    for (int i = 0; i<inventoryCount; i++)
+    for (int i = 0; i < inventoryCount; i++)
         file << inventory[i];
 
     file << "OBJECTIVES:";
-    for (int i=0; i <NUM_OBJECTIVES; i++)
+    for (int i = 0; i < NUM_OBJECTIVES; i++)
     {
         if (objectives[i])
-            file << "done";
+            file << "1 ";
         else
-            file << "not done";
+            file << "0 ";
     }
 
     for (int floor = 1; floor <= NUM_FLOORS; floor++)
@@ -96,7 +96,7 @@ bool startsWith(const char line[], const char key[])
     return true;
 }
 
-bool readNumber(const char line[], int& pos, int& number)
+bool readNumber(const char line[], int &pos, int &number)
 {
     while (line[pos] == ' ')
         pos++;
@@ -113,7 +113,7 @@ bool readNumber(const char line[], int& pos, int& number)
     return true;
 }
 
-bool getValue(const char line[], const char key[], int& result)
+bool getValue(const char line[], const char key[], int &result)
 {
     if (!startsWith(line, key))
         return false;
@@ -122,11 +122,11 @@ bool getValue(const char line[], const char key[], int& result)
     return readNumber(line, pos, result);
 }
 
-bool loadGameStateFromFile(const char* filename,
-                           int& playerFloor, int& playerRoom,
-                           int& energy, int& time, int& score,
-                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
-                           bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,
+bool loadGameStateFromFile(const char *filename,
+                           int &playerFloor, int &playerRoom,
+                           int &energy, int &time, int &score,
+                           char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount,
+                           bool objectives[NUM_OBJECTIVES], int &emergencyTripsLeft,
                            char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                            int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
@@ -156,7 +156,7 @@ bool loadGameStateFromFile(const char* filename,
     while (good && file.getline(line, MAX_LINE_LEN))
     {
         if (line[0] == '\0')
-            continue;  
+            continue;
 
         if (startsWith(line, "PLAYER_FLOOR:"))
             found[0] = getValue(line, "PLAYER_FLOOR:", saved_floor);
@@ -253,7 +253,7 @@ bool loadGameStateFromFile(const char* filename,
                 continue;
             }
 
-            if (found_room[floor - 1][room - 1])   // same room twice = bad file
+            if (found_room[floor - 1][room - 1]) // same room twice = bad file
             {
                 good = false;
                 continue;
