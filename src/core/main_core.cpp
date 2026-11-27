@@ -21,7 +21,7 @@ int main()
     // Objective State Booleans
     bool objectives[NUM_OBJECTIVES] = {false};
 
-    // Building Connectivity & Entity Parallel Matrices
+    // Build Connectivity & Entity Parallel Matrices
     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM];
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] = {0};
