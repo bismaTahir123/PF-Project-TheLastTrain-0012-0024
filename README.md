@@ -37,9 +37,7 @@ To verify the deterministic file outputs, follow these steps:
 ```
 3. The game will automatically run through the entire sequence, print the victory screen, and terminate.
 4. Open the generated report file:
-```bash
    cat out/game_summary.txt
-```
 *(You will see the final score, the victory status, and the completed objectives checklist).*
 5. Prove Determinism: Run the exact command again:
 ```bash
