@@ -2,6 +2,7 @@
 #include "level.h"
 #include "logger.h"
 #include "viewer_iface.h"
+#include "config.h"
 #include <iostream>
 
 int main()
@@ -28,12 +29,14 @@ int main()
     const char *mapFile = "data/building.txt";
     const char *initStateFile = "data/initial-state.txt";
 
+    // Load the map
     if (!loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts))
     {
         std::cerr << "Error: Could not load " << mapFile << "\n";
         return 1;
     }
 
+    // Load Initail State
     if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
                           inventory, inventoryCount, objectives, emergencyTripsLeft))
     {
