@@ -18,7 +18,7 @@ g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 
 1. Ensure the data/ folder contains building.txt and initial-state.txt.
 2. Ensure the out/ folder exists (the game will write savegame.txt and game_summary.txt here).
-3. Execute the compiled binary:
+3. Execute the compiled binary by this command:
 ```bash
    ./last_train
 ```
@@ -26,7 +26,7 @@ g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 
 ## Step by Step Determinism Verification
 
-The simulation is strictly deterministic: identical initial states and command sequences will produce identical outputs everytime.
+The simulation is strictly deterministic: identical initial states and command sequences will produce identical outputs everytime (text based game).
 
 To verify the deterministic file outputs, follow these steps:
 
