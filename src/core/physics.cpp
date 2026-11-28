@@ -93,6 +93,10 @@ bool canTraverse(int f, int r, char c, const char a[], int n, int trips, bool ac
     if (c == CONN_LOCKED_DOOR)
         return hasItem(a, n, ENT_MASTER_KEY);
     if (c == CONN_LIFT2)
-        return active || trips > 0;
+    {
+           if (active)
+        return hasItem(a, n, ENT_LIFT_PASS);
+    return hasItem(a, n, ENT_EMERGENCY_CARD) && trips > 0;
+}
     return false;
 }
