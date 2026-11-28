@@ -90,7 +90,9 @@ bool loadBuildingMap(const char *filename, char horizontalConn[NUM_FLOORS][ROOMS
                         {
                             if (line1[j] != ' ')
                             {
-                                if (line1[j] == 'L' && (line1[j + 1] == '1' || line1[j + 1] == '2')) // checking if its lift
+                                if (line1[j] == 'L' && (line1[j + 1] == '1')) // for lift 1
+                                    horizontalConn[f][r] = CONN_DOOR;
+                                else if (line1[j] == 'L' && (line1[j + 1] == '2')) // for lift 2
                                     horizontalConn[f][r] = CONN_NONE;
                                 else
                                     horizontalConn[f][r] = line1[j];
