@@ -29,7 +29,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           int& energy, int& time, int& score,
                           char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                           int& entityCount,
-                          char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
+                          char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,int &trips,
                           bool objectives[NUM_OBJECTIVES]);
 
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
