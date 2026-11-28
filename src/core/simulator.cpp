@@ -361,14 +361,7 @@ void runSimulation(int &playerFloor, int &playerRoom, int &energy, int &time, in
             char itemStr[32] = {0};
             readWord(line, position, itemStr, 32);
             char item = sym(itemStr);
-<<<<<<< HEAD
             handleCollectCommand(item, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount,emergencyTripsLeft, objectives);
-=======
-            int before = inventoryCount;
-            handleCollectCommand(item, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount, objectives);
-            if (item == '$' && inventoryCount > before)
-                emergencyTripsLeft = 3;
->>>>>>> 166c8d00aa7813bb8f840b80f5a64d5e9fc09910
         }
         else if (stringEquals(command, "inspect"))
         {
