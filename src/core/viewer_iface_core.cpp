@@ -10,7 +10,7 @@ void renderDashboard(int floor, int room, int energy, int time, int score, const
 {
     clearScreen();
     cout << "THE LAST TRAIN" << endl;
-    cout << "location:F" << floor << " R " << room << " " << names[floor - 1][room - 1] << endl;
+    cout << "location: F" << floor << " R" << room << " " << names[floor - 1][room - 1] << endl;
     cout << "energy:" << energy << "/" << MAX_ENERGY << endl;
     cout << "time:" << time << "/" << MAX_TIME << endl;
     cout << "score:" << score << endl;
@@ -30,7 +30,7 @@ void renderRoomDetails(int floor, int room,
                        const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                        int entityCount)
 {
-    cout << "room:F" << floor << " R " << room << names[floor - 1][room - 1] << endl;
+    cout << "room: F" << floor << " R" << room << " " << names[floor - 1][room - 1] << endl;
     if (entityCount == 0)
     {
         cout << "nothing" << endl;
