@@ -45,7 +45,7 @@ void renderRoomDetails(int floor, int room,
 
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-    cout << "\n--- Facility Map ---\n";
+    cout << "--- Facility Map ---"<<endl;
     for (int floor = 5; floor >= 1; floor--)
     {
         cout << "F" << floor << " | ";
@@ -61,15 +61,15 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
         }
         cout << endl;
     }
-    cout << "--------------------\n\n";
+    cout << "--------------------"<<endl;
 }
 
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
-    cout << "\n--- Objectives ---\n";
-    cout << (objectives[OBJ_MASTER_KEY] ? "[X] " : "[ ] ") << "Master Key\n";
-    cout << (objectives[OBJ_PASSENGER_RESCUED] ? "[X] " : "[ ] ") << "Passenger Rescued\n";
-    cout << (objectives[OBJ_CAT_SECURED] ? "[X] " : "[ ] ") << "Cat Secured\n";
-    cout << (objectives[OBJ_TRAIN_PREPARED] ? "[X] " : "[ ] ") << "Train Prepared\n";
-    cout << "------------------\n";
+    cout << "--- Objectives ---"<<endl;
+    cout << (objectives[OBJ_MASTER_KEY] ? "[obj done] " : "[not done] ") << "Master Key"<<endl;
+    cout << (objectives[OBJ_PASSENGER_RESCUED] ? "[obj done] " : "[not done] ") << "Passenger Rescued"<<endl;
+    cout << (objectives[OBJ_CAT_SECURED] ? "[obj done] " : "[not done] ") << "Cat Secured"<<endl;
+    cout << (objectives[OBJ_TRAIN_PREPARED] ? "[obj done] " : "[not done] ") << "Train Prepared"<<endl;
+    cout << "------------------";
 }
