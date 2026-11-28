@@ -11,14 +11,14 @@ bool isItem(char c)
 
 bool loadBuildingMap(const char *filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-    // read file
+    // Read file
     ifstream myfile(filename);
     if (!myfile.is_open()) // file validation
     {
         cout << "Error: Could not open map file: " << filename << endl;
         return false;
     }
-    // empty arrays
+    // Empty arrays
     for (int f = 0; f < NUM_FLOORS; f++)
     {
         for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
