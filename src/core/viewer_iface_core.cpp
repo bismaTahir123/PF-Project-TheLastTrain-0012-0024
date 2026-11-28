@@ -6,13 +6,13 @@ using namespace std;
 
 static const char *names[NUM_FLOORS][ROOMS_PER_FLOOR] = {{"entrance", "reception", "waiting", "utility"}, {"lounge", "archive", "lab", "meeting room"}, {"stairwell annex", "security vestibule", "animal room", "control room"}, {"first aid station", "medical room", "maintenance corridor", "office"}, {"security room", "train boarding platform", "storage room", "observation deck"}};
 
-void renderDashboard(int floor, int room, int energy, int time, int score, const char inventory[], int inventoryCount, int trips)
+void renderDashboard(int floor, int room, int energy, int INITIAL_TIME, int score, const char inventory[], int inventoryCount, int trips)
 {
     clearScreen();
     cout << "THE LAST TRAIN" << endl;
     cout << "Location: F" << floor << " R" << room << " " << names[floor - 1][room - 1] << endl;
     cout << "Energy:" << energy << "/" << MAX_ENERGY << endl;
-    cout << "Time:" << time << "/" << MAX_TIME << endl;
+    cout << "Time:" << INITIAL_TIME << "/" << MAX_TIME << endl;
     cout << "Score:" << score << endl;
     cout << "Inventory:";
     if (inventoryCount == 0)
