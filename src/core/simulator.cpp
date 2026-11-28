@@ -31,7 +31,7 @@ static char sym(const char text[])
         return '\\';
     if (stringEquals(text, "card"))
         return '$';
-    if (stringEquals(text, "train key"))
+    if (stringEquals(text, "train"))
         return '^';
 
     return text[0];
@@ -136,7 +136,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom, int &energy, int &t
     return true;
 }
 
-bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score,int &trips, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, bool objectives[NUM_OBJECTIVES])
+bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, bool objectives[NUM_OBJECTIVES])
 {
     int found = -1;
     for (int i = 0; i < entityCount; i++)
@@ -188,11 +188,6 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, in
     else
     {
         addItem(inventory, inventoryCount, itemSymbol);
-        if (itemSymbol == ENT_EMERGENCY_CARD)
-{
-    trips=3;
-    cout << "emergency access card is collected 3 trips are available" << endl;
-}
         if (itemSymbol == '<')
         {
             objectives[OBJ_MASTER_KEY] = true;
