@@ -188,6 +188,11 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, in
     else
     {
         addItem(inventory, inventoryCount, itemSymbol);
+        if (itemSymbol == ENT_EMERGENCY_CARD)
+{
+    trips=3;
+    cout << "emergency access card is collected 3 trips are available" << endl;
+}
         if (itemSymbol == '<')
         {
             objectives[OBJ_MASTER_KEY] = true;
