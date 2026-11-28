@@ -135,13 +135,8 @@ bool handleInspectCommand(int currentFloor, int currentRoom, int &energy, int &t
     }
     return true;
 }
-<<<<<<< HEAD
+
 bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, int &trips, bool objectives[NUM_OBJECTIVES])
-=======
-
- bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, int &trips, bool objectives[NUM_OBJECTIVES])
-
->>>>>>> adfc9da80fee7f99cf7b4c8fa41f86c6968e6eae
 {
     int found = -1;
     for (int i = 0; i < entityCount; i++)
@@ -178,9 +173,10 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, in
 
     applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);
 
-    if (itemSymbol==ENT_EMERGENCY_CARD){
+    if (itemSymbol == ENT_EMERGENCY_CARD)
+    {
         applyResourceDelta(energy, time, ENT_EMERGENCY_CARD, 0);
-        trips=3;
+        trips = 3;
     }
 
     if (itemSymbol == ')')
