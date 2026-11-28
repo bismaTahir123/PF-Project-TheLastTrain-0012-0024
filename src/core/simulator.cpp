@@ -137,9 +137,8 @@ bool handleInspectCommand(int currentFloor, int currentRoom, int &energy, int &t
 }
 
 <<<<<<< HEAD
-bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, bool objectives[NUM_OBJECTIVES])
-=======
-bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount,int &trips, bool objectives[NUM_OBJECTIVES])
+bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, bool objectives[NUM_OBJECTIVES]) == == == =
+                                                                                                                                                                                                                                                                                                                      bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, int &trips, bool objectives[NUM_OBJECTIVES])
 >>>>>>> 894c9994a1a80a83a284e5b11d5488765c9af8d3
 {
     int found = -1;
@@ -360,7 +359,7 @@ void runSimulation(int &playerFloor, int &playerRoom, int &energy, int &time, in
             char itemStr[32] = {0};
             readWord(line, position, itemStr, 32);
             char item = sym(itemStr);
-            handleCollectCommand(item, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount,emergencyTripsLeft, objectives);
+            handleCollectCommand(item, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount, emergencyTripsLeft, objectives);
         }
         else if (stringEquals(command, "inspect"))
         {
