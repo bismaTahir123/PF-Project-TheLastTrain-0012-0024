@@ -105,7 +105,7 @@ if (connection==CONN_WINDOW)
          applyResourceDelta(energy,time,COST_INSPECT_ENERGY,COST_INSPECT_TIME);
     renderRoomDetails(currentFloor,currentRoom,roomEntities,entityCount);
     for (int i=0;i<entityCount;i++){
-        char symbol=roomEntities[floor-1][room-1][i];
+        char symbol=roomEntities[currentFloor-1][currentRoom-1][i];
         int clue=-1;
         if (symbol=='4')
             clue=OBJ_CLUE_4;
@@ -133,7 +133,7 @@ if (connection==CONN_WINDOW)
 
                             int found=-1;
                             for (int i=0;i<entityCount;i++){
-                                if (roomEntities[currentFloor][currentRoom][i]==itemSymbol)
+                                if (roomEntities[currentFloor-1][currentRoom-1][i]==itemSymbol)
                                 found=i;
                         
                             }
@@ -153,7 +153,7 @@ if (connection==CONN_WINDOW)
         return false;
     }
 
-    if ( itemSymbol!=')'&&itemSymbol!='\\'&&itemSymbol!=' &'&&inventoryCount>=MAX_INVENTORY_CAPACITY )
+    if ( itemSymbol !=')'&& itemSymbol != '\\' && itemSymbol != '&' && inventoryCount>=MAX_INVENTORY_CAPACITY )
     {
         cout << "inventory is full" << endl;
         return false;
@@ -175,7 +175,7 @@ if (connection==CONN_WINDOW)
     }
     else
     {
-        addItem(inventory,inventoryCount, symbol);
+        addItem(inventory,inventoryCount, itemSymbol);
 
         if (itemSymbol=='<')
         {
@@ -199,7 +199,7 @@ if (connection==CONN_WINDOW)
     }
 
     for (int i=found;i<entityCount-1;i++)
-        roomEntities[floor-1][room-1][i]=roomEntities[floor-1][room-1 ][i+1];
+        roomEntities[currentFloor-1][currentRoom-1][i]=roomEntities[currentFloor-1][currentRoom-1 ][i+1];
     entityCount--;
     return true;
   }
@@ -246,19 +246,19 @@ if (itemSymbol=='^'&&(currentFloor!=5||currentRoom!=2||!objectives[OBJ_PASSENGER
     {
         installFuseControlPanel(inventory,inventoryCount,objectives, score);
     }
-    if (symbol=='%')
+    if (itemSymbol=='%')
     {
         objectives[OBJ_PASSENGER_RESCUED]=true;
         applyScoreDelta(score,SCORE_RESCUE_PASSENGER);
         removeItem(inventory,inventoryCount, itemSymbol);
     }
-    if (symbol=='@')
+    if (itemSymbol=='@')
     {
         objectives[OBJ_CAT_SECURED]=true;
         applyScoreDelta(score,SCORE_SECURE_CAT);
         removeItem(inventory,inventoryCount, itemSymbol);
     }
-    if (symbol=='^')
+    if (itemSymbol=='^')
     {
         objectives[OBJ_TRAIN_PREPARED]=true;
         objectives[OBJ_MISSION_WON] =true;
@@ -267,5 +267,5 @@ if (itemSymbol=='^'&&(currentFloor!=5||currentRoom!=2||!objectives[OBJ_PASSENGER
     return true;
  }
 
- 
+
 
