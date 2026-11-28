@@ -135,8 +135,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom, int &energy, int &t
     }
     return true;
 }
-
-bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, bool objectives[NUM_OBJECTIVES])
+bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, int &energy, int &time, int &score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int &entityCount, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, int &trips, bool objectives[NUM_OBJECTIVES])
 {
     int found = -1;
     for (int i = 0; i < entityCount; i++)
