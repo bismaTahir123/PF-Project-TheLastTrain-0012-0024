@@ -14,6 +14,7 @@ static char sym(const char text[])
         return 0;
     if (text[1] == '\0')
         return text[0];
+
     if (stringEquals(text, "key"))
         return '<';
     if (stringEquals(text, "fuse"))
@@ -32,6 +33,7 @@ static char sym(const char text[])
         return '$';
     if (stringEquals(text, "train key"))
         return '^';
+
     return text[0];
 }
 
