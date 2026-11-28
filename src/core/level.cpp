@@ -11,14 +11,14 @@ bool isItem(char c)
 
 bool loadBuildingMap(const char *filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-    // read file
+    // Read file
     ifstream myfile(filename);
     if (!myfile.is_open()) // file validation
     {
         cout << "Error: Could not open map file: " << filename << endl;
         return false;
     }
-    // empty arrays
+    // Empty arrays
     for (int f = 0; f < NUM_FLOORS; f++)
     {
         for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
@@ -126,7 +126,7 @@ bool loadBuildingMap(const char *filename, char horizontalConn[NUM_FLOORS][ROOMS
     return true;
 }
 
-bool loadInitialState(const char *filename, int &playerFloor, int &playerRoom, int &energy, int &time, int &score, char inventory[MAX_INVENTORY_CAPACITY], int &inventoryCount, bool objectives[NUM_OBJECTIVES], int &emergencyTripsLeft)
+bool loadInitialState(const char *filename, int &playerFloor, int &playerRoom, int &energy, int &time, int &score, char[MAX_INVENTORY_CAPACITY], int &, bool[NUM_OBJECTIVES], int &emergencyTripsLeft)
 {
     ifstream file(filename);
     if (!file.is_open())
@@ -177,6 +177,12 @@ bool loadInitialState(const char *filename, int &playerFloor, int &playerRoom, i
             for (int j = 0; value[j] != '\0'; j++)
                 time = time * 10 + (value[j] - '0');
         }
+        else if (stringEquals(label, "INITIAL_SCORE"))
+        {
+            score = 0;
+            for (int j = 0; value[j] != '\0'; j++)
+                score = score * 10 + (value[j] - '0');
+        }
     }
     file.close();
     emergencyTripsLeft = 0;
@@ -184,7 +190,7 @@ bool loadInitialState(const char *filename, int &playerFloor, int &playerRoom, i
     return true;
 }
 
-bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
+bool validateStartingRoom(int startFloor, int startRoom, const char[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
 {
     if (startFloor < 1 || startFloor > NUM_FLOORS)
         return false;
