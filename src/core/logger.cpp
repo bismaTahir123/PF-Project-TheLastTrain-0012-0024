@@ -95,7 +95,6 @@ bool saveGameStateToFile(const char *filename, int playerFloor, int playerRoom, 
     file << "INVENTORY: " << inventoryCount;
     if (inventoryCount == 0)
         file << "NONE";
-    file << endl;
     else
     {
         for (int i = 0; i < inventoryCount; i++)
